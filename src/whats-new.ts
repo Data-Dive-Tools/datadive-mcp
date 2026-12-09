@@ -28,6 +28,8 @@ export const WHATS_NEW: ReadonlyArray<WhatsNewEntry> = [
     version: "0.22.0",
     released: "2026-11-16",
     items: [
+      "Rename a niche (`rename_niche`). Free, and the name must be unique among your niches in the same " +
+        "marketplace.",
       "`get_seller_listing_changes` now returns Item Highlights changes (Amazon's 125-character line under the " +
         "title) as Content changes with `contentType` \"Highlights\". History starts when this ships, so earlier " +
         "edits are not available.",

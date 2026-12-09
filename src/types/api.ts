@@ -94,6 +94,17 @@ export interface TagNode {
   children: TagNode[];
 }
 
+// ─── PATCH /v1/niches/:nicheId  (wrapped) ─────────────────────────────────────
+
+/** Mirrors the backend's `NICHE_LABEL_MAX_LENGTH`. */
+export const NICHE_NAME_MAX_LENGTH = 256;
+
+export interface RenameNicheResult {
+  nicheId: string;
+  /** The saved name, trimmed. */
+  nicheLabel: string;
+}
+
 // ─── POST /v1/niches/:nicheId/(spaces|labels)[/remove]  (wrapped) ─────────────
 
 export interface AddNicheTagsResult {
