@@ -28,10 +28,14 @@ async function run() {
     ? `\n:bar_chart: ${covLabel} — Stmts: *${covStmts || "N/A"}* | Branch: *${covBranch || "N/A"}* | Funcs: *${covFuncs || "N/A"}* | Lines: *${covLines || "N/A"}*`
     : "";
 
+  // Failure cause (e.g. "npm signing service is down"), first line only.
+  const detail = env("DETAIL").split("\n")[0].trim();
+  const detailPart = detail && jobStatus !== "success" ? `\n:mag: ${detail}` : "";
+
   const mention = env("MENTION");
   const mentionPart = mention && jobStatus !== "success" ? ` ${mention}` : "";
 
-  const text = `${prefix} ${env("WORKFLOW_NAME")}${contextPart}${triggeredPart} - <${env("RUN_URL")}|View Run>${coveragePart}${mentionPart}`;
+  const text = `${prefix} ${env("WORKFLOW_NAME")}${contextPart}${triggeredPart} - <${env("RUN_URL")}|View Run>${detailPart}${coveragePart}${mentionPart}`;
 
   console.log(`Sending Slack notification: ${jobStatus}`);
 

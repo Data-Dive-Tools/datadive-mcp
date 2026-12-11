@@ -15,6 +15,10 @@ inputs:
     description: "Who triggered the workflow"
     required: false
     default: ""
+  detail:
+    description: "Why the job failed and what to do (one line). Shown on failure only."
+    required: false
+    default: ""
   mention:
     description: "Slack user mention to include on failure (e.g. <@U12345678>)"
     required: false
@@ -52,6 +56,7 @@ runs:
         SLACK_WEBHOOK_URL: ${{ inputs.slack-webhook-url }}
         CONTEXT_MESSAGE: ${{ inputs.context-message }}
         TRIGGERED_BY: ${{ inputs.triggered-by }}
+        DETAIL: ${{ inputs.detail }}
         MENTION: ${{ inputs.mention }}
         COVERAGE_LABEL: ${{ inputs.coverage-label }}
         COVERAGE_STATEMENTS: ${{ inputs.coverage-statements }}
