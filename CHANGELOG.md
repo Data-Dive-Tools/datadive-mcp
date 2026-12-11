@@ -1,5 +1,17 @@
 # @datadive-tools/mcp
 
+## 0.22.0
+
+### Minor Changes
+
+- 5ef9d00: `get_seller_listing_changes` returns Item Highlights changes (RS-12306).
+
+  The public API now records and returns changes to a listing's Item Highlights (RS-12280), the line Amazon shows under the 75-character title. They come back as Content changes with `contentType: "Highlights"`, with the old and new text in `previousValue` and `newValue`. History starts when RS-12280 ships; earlier edits cannot be recovered. The tool description, README and `whats_new` say so, so an assistant knows a shorter title can mean words moved into the highlights.
+
+- c49d95e: Add `rename_niche` (RS-12545).
+
+  The public API can now rename a niche (`PATCH /v1/niches/:nicheId`), the same rename the web app makes. `rename_niche` sends the new `nicheLabel` and returns the saved name. It is free and is undone by renaming the niche back, so it needs no `confirm`. A name another niche of the organization already has in the same marketplace fails with a conflict, and nothing changes. The acting member needs Manage access to the niche.
+
 ## 0.21.0
 
 ### Minor Changes
