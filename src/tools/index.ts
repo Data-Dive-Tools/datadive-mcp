@@ -36,6 +36,7 @@ import { removeNicheKeywordsTool } from "./remove-niche-keywords.js";
 import { addKeywordExclusionsTool } from "./add-keyword-exclusions.js";
 import { removeKeywordExclusionsTool } from "./remove-keyword-exclusions.js";
 import { deleteNicheTool } from "./delete-niche.js";
+import { renameNicheTool } from "./rename-niche.js";
 import { pauseRankRadarTool } from "./pause-rank-radar.js";
 import { resumeRankRadarTool } from "./resume-rank-radar.js";
 import { deleteRankRadarTool } from "./delete-rank-radar.js";
@@ -98,6 +99,7 @@ export const allTools: ReadonlyArray<AnyTool> = [
   removeNicheSpacesTool,
   addNicheLabelsTool,
   removeNicheLabelsTool,
+  renameNicheTool,
   addRankRadarSearchTermsTool,
   pauseRankRadarSearchTermsTool,
   resumeRankRadarSearchTermsTool,
