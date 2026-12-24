@@ -7,7 +7,8 @@
  * user to regenerate their API key on a 401.
  */
 
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
+import { z } from "zod";
 import type { AnyTool } from "./tools/types.js";
 import { SCOPE_READ, SCOPE_WRITE, type Config } from "./config.js";
 import { allTools } from "./tools/index.js";
@@ -47,7 +48,7 @@ export function buildServer(config: Config): McpServer {
       {
         title: tool.title,
         description: tool.description,
-        inputSchema: tool.inputSchema,
+        inputSchema: z.object(tool.inputSchema),
         annotations: tool.annotations,
       },
       async (args: Record<string, unknown>) => {

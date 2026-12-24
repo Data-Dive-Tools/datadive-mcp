@@ -4,10 +4,7 @@ import { ADD_SEARCH_TERMS_MAX, type AddSearchTermsResult } from "../types/api.js
 import type { ToolDefinition } from "./types.js";
 
 const inputSchema = {
-  rankRadarId: z
-    .string()
-    .uuid()
-    .describe("The Rank Radar UUID to add the search terms to (from `list_rank_radars`)."),
+  rankRadarId: z.guid().describe("The Rank Radar UUID to add the search terms to (from `list_rank_radars`)."),
   searchTerms: z
     .array(z.string().min(1))
     .min(1)

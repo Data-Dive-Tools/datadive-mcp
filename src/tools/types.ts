@@ -6,7 +6,7 @@
  */
 
 import type { z } from "zod";
-import type { ToolAnnotations } from "@modelcontextprotocol/sdk/types.js";
+import type { ToolAnnotations } from "@modelcontextprotocol/server";
 import type { Config } from "../config.js";
 
 /**

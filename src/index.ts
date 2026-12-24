@@ -5,7 +5,7 @@
  * The shebang is added at build time by tsup.config.ts (banner.js).
  */
 
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 import { loadConfig } from "./config.js";
 import { buildServer } from "./server.js";
 

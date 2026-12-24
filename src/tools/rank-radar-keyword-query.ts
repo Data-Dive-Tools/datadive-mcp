@@ -20,7 +20,7 @@ export const RANK_RADAR_KEYWORDS_MAX_PAGE_SIZE = 100;
 export const RANK_RADAR_MAX_DATE_RANGE_DAYS = 90;
 
 export const rankRadarKeywordQueryInputSchema = {
-  rankRadarId: z.string().uuid().describe("The Rank Radar UUID (from `list_rank_radars`)."),
+  rankRadarId: z.guid().describe("The Rank Radar UUID (from `list_rank_radars`)."),
   startDate: z
     .string()
     .regex(ISO_DATE, "startDate must be in yyyy-mm-dd format")

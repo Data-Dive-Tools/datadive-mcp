@@ -4,14 +4,8 @@ import { requireConfirmation } from "./confirm.js";
 import type { ToolDefinition } from "./types.js";
 
 const inputSchema = {
-  rankRadarId: z
-    .string()
-    .uuid()
-    .describe("The Rank Radar UUID the tag belongs to (from `list_rank_radars`)."),
-  tagId: z
-    .string()
-    .uuid()
-    .describe("The tag UUID to delete (the `id` from `list_rank_radar_tags`)."),
+  rankRadarId: z.guid().describe("The Rank Radar UUID the tag belongs to (from `list_rank_radars`)."),
+  tagId: z.guid().describe("The tag UUID to delete (the `id` from `list_rank_radar_tags`)."),
   confirm: z
     .boolean()
     .optional()
@@ -28,7 +22,7 @@ export const deleteRankRadarTagTool: ToolDefinition<typeof inputSchema> = {
     "Use this to permanently remove a tag from a Rank Radar. ⚠️ The tag itself is gone and the " +
     "assignments linking it to each tagged keyword are removed with it; the keywords themselves " +
     "keep tracking. The deletion cannot be undone from this tool, so set `confirm: true` only " +
-    "after the user approves. The system \"paused\" tag (reserved colour, written by the quota " +
+    'after the user approves. The system "paused" tag (reserved colour, written by the quota ' +
     "pauser) cannot be addressed from here — the API answers 404. To remove just the assignments " +
     "and keep the tag, use `remove_rank_radar_tag_search_terms` instead.",
   inputSchema,

@@ -4,7 +4,7 @@ import { requireConfirmation } from "./confirm.js";
 import type { ToolDefinition } from "./types.js";
 
 const inputSchema = {
-  rankRadarId: z.string().uuid().describe("The Rank Radar UUID to delete (from `list_rank_radars`)."),
+  rankRadarId: z.guid().describe("The Rank Radar UUID to delete (from `list_rank_radars`)."),
   confirm: z
     .boolean()
     .optional()
