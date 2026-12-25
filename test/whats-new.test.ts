@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
 import { buildServer } from "../src/server.js";
 import { SERVER_INSTRUCTIONS, WHATS_NEW, WHATS_NEW_PROMPT, whatsNewPromptText } from "../src/whats-new.js";
 import { allTools } from "../src/tools/index.js";

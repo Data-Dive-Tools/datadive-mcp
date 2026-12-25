@@ -7,10 +7,7 @@ import type { ToolDefinition } from "./types.js";
 export const LIST_RANK_RADAR_TAGS_MAX_PAGE_SIZE = 50;
 
 const inputSchema = {
-  rankRadarId: z
-    .string()
-    .uuid()
-    .describe("The Rank Radar UUID whose tags to list (from `list_rank_radars`)."),
+  rankRadarId: z.guid().describe("The Rank Radar UUID whose tags to list (from `list_rank_radars`)."),
   currentPage: z.number().int().min(1).optional().describe("Page number, 1-indexed. Defaults to 1."),
   pageSize: z
     .number()
@@ -27,10 +24,10 @@ export const listRankRadarTagsTool: ToolDefinition<typeof inputSchema> = {
   description:
     "Use this to find a `tagId` before calling `update_rank_radar_tag`, `delete_rank_radar_tag`, " +
     "`add_rank_radar_tag_search_terms` or `remove_rank_radar_tag_search_terms`. Returns the user " +
-    "tags (\"highlights\") on the specified Rank Radar, ordered by title (case-insensitive, " +
+    'tags ("highlights") on the specified Rank Radar, ordered by title (case-insensitive, ' +
     "ascending). Each row carries `id`, `title`, `color`, `description`, `startAt`, `endAt`, " +
     "`createdAt`, and `keywordCount` — the number of Rank Radar keywords this tag is applied to. " +
-    "The system \"paused\" tag (the one the quota pauser writes with a reserved colour) is not " +
+    'The system "paused" tag (the one the quota pauser writes with a reserved colour) is not ' +
     "listed and cannot be addressed from these tools. Supports pagination metadata " +
     "(currentPage, pageSize, total, lastPage, hasNext, hasPrev); a page holds at most " +
     `${LIST_RANK_RADAR_TAGS_MAX_PAGE_SIZE} tags.`,

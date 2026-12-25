@@ -3,7 +3,7 @@ import { httpPost } from "../http/client.js";
 import type { ToolDefinition } from "./types.js";
 
 const inputSchema = {
-  rankRadarId: z.string().uuid().describe("The Rank Radar UUID to pause (from `list_rank_radars`)."),
+  rankRadarId: z.guid().describe("The Rank Radar UUID to pause (from `list_rank_radars`)."),
 };
 
 export const pauseRankRadarTool: ToolDefinition<typeof inputSchema> = {

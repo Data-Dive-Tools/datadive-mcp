@@ -4,16 +4,10 @@ import { TAG_KEYWORD_IDS_MAX, type TagSearchTermsResult } from "../types/api.js"
 import type { ToolDefinition } from "./types.js";
 
 const inputSchema = {
-  rankRadarId: z
-    .string()
-    .uuid()
-    .describe("The Rank Radar UUID the tag belongs to (from `list_rank_radars`)."),
-  tagId: z
-    .string()
-    .uuid()
-    .describe("The tag UUID to detach keywords from (the `id` from `list_rank_radar_tags`)."),
+  rankRadarId: z.guid().describe("The Rank Radar UUID the tag belongs to (from `list_rank_radars`)."),
+  tagId: z.guid().describe("The tag UUID to detach keywords from (the `id` from `list_rank_radar_tags`)."),
   rankRadarKeywordIds: z
-    .array(z.string().uuid())
+    .array(z.guid())
     .min(1)
     .max(TAG_KEYWORD_IDS_MAX)
     .describe(
@@ -33,7 +27,7 @@ export const removeRankRadarTagSearchTermsTool: ToolDefinition<typeof inputSchem
     "that are not currently attached are left unchanged, so re-sending the same ids after a " +
     `timeout is safe. Up to ${TAG_KEYWORD_IDS_MAX} ids per call — split larger batches into ` +
     "multiple calls. To remove the tag itself, use `delete_rank_radar_tag`. The system " +
-    "\"paused\" tag (reserved colour, written by the quota pauser) is not addressable: the API " +
+    '"paused" tag (reserved colour, written by the quota pauser) is not addressable: the API ' +
     "answers 404.",
   inputSchema,
   annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },

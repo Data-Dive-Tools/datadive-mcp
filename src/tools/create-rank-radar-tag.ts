@@ -10,10 +10,7 @@ import {
 import type { ToolDefinition } from "./types.js";
 
 const inputSchema = {
-  rankRadarId: z
-    .string()
-    .uuid()
-    .describe("The Rank Radar UUID to create the tag on (from `list_rank_radars`)."),
+  rankRadarId: z.guid().describe("The Rank Radar UUID to create the tag on (from `list_rank_radars`)."),
   title: z
     .string()
     .min(1)
@@ -41,7 +38,7 @@ const inputSchema = {
     .optional()
     .describe("ISO 8601 end date, e.g. '2026-07-14'. Must be greater than or equal to `startAt`."),
   rankRadarKeywordIds: z
-    .array(z.string().uuid())
+    .array(z.guid())
     .min(1)
     .max(TAG_KEYWORD_IDS_MAX)
     .optional()
@@ -56,7 +53,7 @@ export const createRankRadarTagTool: ToolDefinition<typeof inputSchema> = {
   name: "create_rank_radar_tag",
   title: "Create a Rank Radar Tag",
   description:
-    "Use this to create a new user tag (\"highlight\") on a Rank Radar — the way the UI marks a " +
+    'Use this to create a new user tag ("highlight") on a Rank Radar — the way the UI marks a ' +
     "window on the ranking chart. Writing a tag costs nothing and is reversible with " +
     "`delete_rank_radar_tag`, so no confirmation is required. Returns the new tag row " +
     "(`id`, `title`, `color`, `description`, `startAt`, `endAt`, `keywordCount`, `createdAt`); " +

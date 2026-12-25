@@ -17,7 +17,7 @@ const inputSchema = {
         "targets COSMO plus the Rufus shopping assistant. Ask the user if they have no preference.",
     ),
   currentListing: z
-    .record(z.union([z.string(), z.array(z.string())]))
+    .record(z.string(), z.union([z.string(), z.array(z.string())]))
     .describe(
       "The seller's existing listing to rewrite, as an object — e.g. " +
         '`{ "title": "...", "description": "...", "bullets": ["...", "..."] }`. Pass what the user has; ' +

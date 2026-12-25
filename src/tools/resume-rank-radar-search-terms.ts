@@ -3,9 +3,9 @@ import { httpPost } from "../http/client.js";
 import type { ToolDefinition } from "./types.js";
 
 const inputSchema = {
-  rankRadarId: z.string().uuid().describe("The Rank Radar UUID the search terms belong to."),
+  rankRadarId: z.guid().describe("The Rank Radar UUID the search terms belong to."),
   rankRadarKeywordIds: z
-    .array(z.string().uuid())
+    .array(z.guid())
     .min(1)
     .describe(
       "The Rank Radar keyword ids to resume. These are the `id` values from `get_rank_radar_data`, or the " +
