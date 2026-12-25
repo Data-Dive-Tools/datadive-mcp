@@ -10,8 +10,36 @@ permissions:
   id-token: write # required for npm provenance AND AWS OIDC
 
 jobs:
+  # Tells Rili, the release bot, about the merge: a PR with a changeset joins the MCP
+  # release in #releases-prod (RS-12638). The other repos use a shared action for this. It
+  # lives in a private repo, and a public repo cannot load it: the whole run then fails in
+  # "Set up job", so the call is made here. A failed notification never fails the release.
+  # Own job: the AWS role never shares a job with npm packages.
+  rili-merge:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      id-token: write
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::237658314992:role/gha-mcp-rili-notify
+          aws-region: us-east-1
+      - name: Notify Rili of the merge
+        env:
+          BEFORE: ${{ github.event.before }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          payload="$(jq -cn --arg sha "$GITHUB_SHA" --arg before "$BEFORE" --arg repo "$GITHUB_REPOSITORY" --arg run "$RUN_URL" \
+            '{rili: "merge", target: "mcp", tag: "", sha: $sha, before: $before, repo: $repo, run_url: $run}')"
+          aws lambda invoke --function-name dd-rili-worker --invocation-type Event \
+            --cli-binary-format raw-in-base64-out --payload "$payload" /dev/null
+
   release:
     runs-on: ubuntu-latest
+    outputs:
+      # Set only by a publish run (step "Read package version").
+      version: ${{ steps.pkg.outputs.version }}
     env:
       # Mapped to env because the secrets context isn't available in step-level
       # `if:` expressions — the notify steps check this to skip when unset.
@@ -140,3 +168,27 @@ jobs:
           coverage-branches: ${{ steps.coverage.outputs.branches }}
           coverage-functions: ${{ steps.coverage.outputs.functions }}
           coverage-lines: ${{ steps.coverage.outputs.lines }}
+
+  # Rili marks the MCP changes with the published version and asks for the backend bump PR
+  # in the MCP release thread (RS-12638). Runs only after a green publish run.
+  rili-published:
+    needs: release
+    if: needs.release.outputs.version != ''
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      id-token: write
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::237658314992:role/gha-mcp-rili-notify
+          aws-region: us-east-1
+      - name: Notify Rili of the npm publish
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          payload="$(jq -cn --arg version "$VERSION" --arg sha "$GITHUB_SHA" --arg repo "$GITHUB_REPOSITORY" --arg run "$RUN_URL" \
+            '{rili: "published", version: $version, sha: $sha, repo: $repo, run_url: $run}')"
+          aws lambda invoke --function-name dd-rili-worker --invocation-type Event \
+            --cli-binary-format raw-in-base64-out --payload "$payload" /dev/null
